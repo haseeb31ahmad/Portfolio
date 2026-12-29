@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Haseeb Ahmad</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box;background:#080e1b;color:#edf3fa;font-family:Arial,sans-serif}
+    h1{font-size:88px;margin:0;color:#54e39a}
+    p{color:#9baabe}
+    a{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:7px;background:#54e39a;color:#07150d;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <h2>Page not found</h2>
+    <p>The address may be wrong, or the page has moved.</p>
+    <a id="homeLink" href="index.html">Back to the portfolio</a>
+  </main>
+  <script>
+    // On GitHub Pages the wrong address can be several folders deep, so link to the project root
+    if (location.hostname.endsWith("github.io")) document.getElementById("homeLink").href = "/Portfolio/";
+  </script>
+</body>
+</html>

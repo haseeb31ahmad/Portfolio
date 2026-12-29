@@ -4,8 +4,9 @@ A one-page portfolio built with plain HTML, CSS and JavaScript. No frameworks an
 
 ## Files
 - index.html: the page and all its content
+- 404.html: shown for a wrong address
 - style.css: colours (dark and light theme), layout and responsive rules
-- script.js: mobile menu, theme button, project filters, progress bar, fade-in sections and the contact form
+- script.js: mobile menu, theme button, project filters, case studies, learning journal, progress bar, fade-in sections and the contact form
 - resume.docx and resume.pdf: the resume
 - assets/images, assets/demos, assets/certificates: pictures used by the page (see ASSETS-README.txt)
 

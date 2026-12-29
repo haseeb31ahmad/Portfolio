@@ -103,3 +103,16 @@ contactForm.addEventListener("submit", async function (event) {
   }
   button.disabled = false;
 });
+
+// Project case studies: open the one chosen from a project card
+document.querySelectorAll(".case-link").forEach(function (link) {
+  link.addEventListener("click", function () {
+    document.querySelector(link.getAttribute("href")).open = true;
+  });
+});
+
+// Back to top button: appears after scrolling down
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", function () {
+  topBtn.classList.toggle("show", window.scrollY > 500);
+});

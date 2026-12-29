@@ -67,7 +67,8 @@ if ("IntersectionObserver" in window) {
 }
 
 
-// Contact form (sends through FormSubmit; falls back to the visitor's email app)
+// Contact form (sends through Web3Forms; falls back to the visitor's email app)
+const FORM_ACCESS_KEY = "9b9f9539-aa88-478b-8d59-24e25e36f9d3"; // public key, safe to keep in the page
 const contactForm = document.getElementById("contactForm");
 contactForm.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -77,13 +78,19 @@ contactForm.addEventListener("submit", async function (event) {
   button.disabled = true;
   status.textContent = "Sending...";
   try {
-    const response = await fetch("https://formsubmit.co/ajax/haseeb31ahmad@gmail.com", {
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(Object.assign({ _subject: "Portfolio: " + data.subject }, data))
+      body: JSON.stringify({
+        access_key: FORM_ACCESS_KEY,
+        subject: "Portfolio: " + data.subject,
+        name: data.name,
+        email: data.email,
+        message: data.message
+      })
     });
     const result = await response.json();
-    if (!response.ok || String(result.success) !== "true") throw new Error("not sent");
+    if (!response.ok || result.success !== true) throw new Error("not sent");
     status.textContent = "Message sent. Thank you!";
     contactForm.reset();
   } catch (error) {
